@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Polarization tomography | H. Hamam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#112d45;font:14px/1.45 system-ui,sans-serif;--teal:#00796d;--line:#dbe3e9;--grey:#52687a}header{background:#0c273e;color:white}main,.wrap{max-width:1320px;margin:auto;padding:0 36px}.wrap,.flex,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap{padding-block:21px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.22}h2{font-size:17px;letter-spacing:-.35px}.kicker{font-size:10.5px;font-weight:750;letter-spacing:1.9px;color:#67dbc7;margin-bottom:4px}.brand{display:flex;align-items:center;gap:17px}.logo{width:54px;height:54px}.credit{text-align:right;font-size:13px;color:#c0d6e4}a{color:var(--teal)}header a{color:#8ce2d3;text-decoration:none}.bar{padding:18px 0 15px;flex-wrap:wrap}.bar>div{display:flex;gap:7px;flex-wrap:wrap;align-items:center}button,select,input,textarea,.load{font:inherit;color:inherit;border:1px solid #c9d5df;background:white;border-radius:7px;padding:9px 11px;max-width:100%;min-width:0}button,.load{font-weight:600;cursor:pointer;font-size:13px;line-height:1.3}button:hover,.load:hover{background:#e2f3f1;border-color:var(--teal)}button.active,.primary{color:white;background:var(--teal);border-color:var(--teal)}.primary:hover{background:#005f57}.primary{width:100%;padding:12px;font-size:14px}button:disabled{opacity:.5;cursor:default}.layout{display:grid;grid-template-columns:342px minmax(0,1fr);gap:18px;align-items:start}.card,.stat,details{border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 2px 4px #12304804;min-width:0}.card{padding:19px 21px}label,.cap{display:block;font-size:12px;color:var(--grey);font-weight:650}label{margin:12px 0 5px}input,select,textarea{width:100%}input,select{padding:8px 9px;font-size:13px}textarea{font:12.5px/1.65 ui-monospace,Menlo,monospace;resize:vertical;white-space:pre;overflow:auto;background:#f7f9fb;padding:10px;height:163px}.dual{display:grid;grid-template-columns:74px 1fr;gap:10px}.hint,small,footer{font-size:12px;color:var(--grey)}.hint{margin:7px 0 12px}.plain{color:var(--teal);background:none;border:0;padding:4px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.stat{padding:15px 16px}.stat strong{display:block;font-size:29px;letter-spacing:-1px;line-height:1.3;margin:3px 0;font-variant-numeric:tabular-nums}.stat:first-child strong{color:var(--teal)}.stat small{display:block}.note{margin:13px 0;background:#e0f2ec;color:#135a50;padding:13px 16px;border:1px solid #bfdfd6;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px}.warn{background:#fff2dd;color:#84480a;border-color:#edcf9d}.note b{display:block;font-size:14px}.icon{flex:none;display:grid;place-items:center;border:1.5px solid;border-radius:50%;height:23px;width:23px;font-weight:bold}.plots{display:grid;grid-template-columns:1fr 1.15fr;gap:13px}.plots .card{padding:16px 17px}.plots svg{width:100%;height:245px;display:block;margin:4px auto}#globe{cursor:grab;touch-action:none;outline-offset:0}.legend{border-top:1px solid var(--line);padding-top:10px;color:var(--grey);font-size:12px}.bottom{margin-top:13px}.bottom p{margin-top:6px;font-size:13px}.tag{font-size:11px;color:#33556c;border-radius:5px;background:#edf3f7;padding:4px 8px;font-weight:650}.layout>aside{border-top:3px solid var(--teal)}.tiny{font-size:11px}.row{display:flex;align-items:center;gap:8px}#error{color:#9c351d;font-weight:600;font-size:13px}#error:not(:empty){margin:10px 0}.stale{opacity:.38}details{margin-top:16px;padding:15px 19px}summary{cursor:pointer;font-weight:650}details p{margin:10px 0;max-width:100ch}footer{display:flex;justify-content:space-between;gap:12px;padding:16px 0 24px;flex-wrap:wrap}.dot{display:inline-block;border-radius:50%;background:#009989;width:7px;height:7px;margin-right:6px}#cases .cap{margin-right:4px}#meta{margin-bottom:8px}#side .flex{flex-wrap:wrap}#export{white-space:nowrap}#result{min-width:0}.legend{min-height:46px}.charthead{min-height:26px}.source{margin-top:7px;font-size:12px;color:var(--grey)}
+@media(max-width:1080px){main,.wrap{padding-inline:18px}.layout{grid-template-columns:300px minmax(0,1fr);gap:12px}.stat{padding:11px}.stat strong{font-size:23px}.plots .card{padding:12px}.card{padding:15px}.plots svg{height:220px}.tag{font-size:10px}}
+@media(max-width:900px){.plots,.stats{grid-template-columns:1fr 1fr}.plots{grid-template-columns:1fr}.credit{display:none}.plots svg{height:237px}.layout{grid-template-columns:280px minmax(0,1fr)}}
+@media(max-width:690px){.layout{grid-template-columns:1fr}main,.wrap{padding-inline:12px}h1{font-size:23px}.logo{width:40px}.brand{gap:10px}.bar{gap:8px}.bar button{font-size:12px;padding:7px}.wrap{padding-block:16px}.kicker{font-size:9px}.stat strong{font-size:27px}.plots svg{height:auto}.flex{flex-wrap:wrap}.card{padding:16px}.stats{gap:8px}}
+@media print{body{background:white}.bar,button,.load,details{display:none}header{background:white;color:black}.layout{display:block}.plots{grid-template-columns:1fr 1fr}aside{margin-bottom:12px}.credit,.kicker{color:#222}textarea{height:140px}.card{break-inside:avoid}}
+</style>
+<header><div class="wrap"><div class="brand"><svg class="logo" viewBox="0 0 60 60" fill="none" stroke="#77dfcb" stroke-width="1.6"><circle cx="30" cy="30" r="24"/><ellipse cx="30" cy="30" rx="10" ry="24" transform="rotate(30 30 30)"/><ellipse cx="30" cy="30" rx="24" ry="9" transform="rotate(30 30 30)"/><path d="M15 56L45 4"/><circle cx="42" cy="9" r="4" fill="#77dfcb"/></svg><div><div class="kicker">QUANTUM OPTICS &nbsp; / &nbsp; INTERACTIVE VALIDATOR</div><h1>Polarization tomography</h1></div></div><div class="credit">H. Hamam &nbsp; · &nbsp; Distinct-port coincidences<br><a href="https://doi.org/10.5281/zenodo.25426708" target="_blank" rel="noopener">Reference notebook ↗</a></div></div></header>
+<main>
+<div class="bar"><div id="cases"><span class="cap">Examples</span><button data-key="cal">Wang · Eq. S22</button><button data-key="oct">Octahedron</button><button data-key="cube">Cube</button><button data-key="ico">Icosahedron</button><button data-key="dod">Dodecahedron</button></div><div><button id="save">Export results ↓</button><button id="print">Print</button></div></div>
+<div class="layout"><aside class="card" id="side"><div class="flex"><h2>Analyzer inputs</h2><button id="reset" class="plain">Reset</button></div>
+<div class="dual"><div><label for="photons">Photons</label><input type="number" id="photons" value="3" min="1" max="20"></div><div><label for="model">State space</label><select id="model"><option value="pi">Permutation-invariant</option><option value="sym">Symmetric subspace</option></select></div></div>
+<label for="mode">Port data format</label><select id="mode"><option value="jones">Complex transfer rows</option><option value="xyz">Normalized Stokes vectors</option><option value="stokes">Weighted Stokes rows</option></select>
+<div class="flex" style="margin:12px 0 6px"><label for="raw" id="format" style="margin:0"></label><button class="plain" id="load">Load CSV</button><input hidden type="file" accept=".csv,.txt" id="file"></div>
+<textarea spellcheck="false" wrap="off" id="raw"></textarea>
+<div class="hint" id="meta">One port per line · Up to 20 ports</div>
+<label for="weight">Port weights</label><select id="weight"><option value="native">As entered</option><option value="equal">Equalize all weights</option></select>
+<div class="flex"><div style="flex:1"><label for="cut">Rank cutoff</label><select id="cut"><option value="1e-10">10⁻¹⁰</option><option value="1e-12">10⁻¹²</option><option value="1e-8">10⁻⁸</option><option value="1e-6">10⁻⁶</option></select></div><div style="flex:1"><label for="tol">Plane tolerance</label><select id="tol"><option value="1e-9">10⁻⁹</option><option value="1e-11">10⁻¹¹</option><option value="1e-7">10⁻⁷</option><option value="1e-5">10⁻⁵</option></select></div></div>
+<div id="error" role="alert"></div><button class="primary" style="margin-top:15px" id="go">Calculate rank &amp; capacity &nbsp; →</button><div class="source"><span class="dot"></span>Runs locally. Your data stay in this browser.</div></aside>
+<section id="result"><div class="stats" id="stats"></div><div id="status" role="status"></div>
+<div class="plots"><div class="card"><div class="flex charthead"><h2>Poincaré sphere</h2><button class="plain" id="home">Reset view</button></div><svg viewBox="0 0 320 260" id="globe" tabindex="0" aria-label="Analyzer directions. Drag or use arrow keys to rotate."></svg><div class="legend" id="ginfo"></div></div>
+<div class="card"><div class="flex charthead"><h2 id="plotTitle">Singular spectrum</h2><span id="method" class="tag"></span></div><svg viewBox="0 0 360 260" id="chart" role="img" aria-label="Relative singular values or plane histogram"></svg><div class="legend" id="sinfo"></div></div></div>
+<div class="card bottom"><div class="flex"><h2 id="why">Geometry check</h2><button id="compare" class="plain">Compare equal weights →</button></div><p id="explain"></p></div></section></div>
+<details><summary>How to enter data, interpret the results and reproduce the paper</summary>
+<p><b>Quick test.</b> Select Octahedron with three photons. The invariant space gives 17/20. Switch to the symmetric subspace for 16/16. Select Wang for 20/20 and κ ≈ 56.63. Equalizing row weights gives κ ≈ 25.05. Examples reset the model, photon number, weights and tolerances.</p>
+<p><b>Custom data.</b> Choose the format first and replace the text or load a local file. Use decimal points. Separate columns with commas, spaces, semicolons or tabs. Lines beginning with # are ignored. Optional header names are shown above the data box. Changing format reinterprets the current numbers. For normalized vectors, the optional fourth value is the positive trace weight w (default 1). Weighted Stokes rows are (w, wx, wy, wz). Lengths slightly above 1 by at most 10⁻⁶ are clipped to unity. Shorter vectors represent partial polarization.</p>
+<p><b>Conventions.</b> For transfer row (a,b), E = u†u, w = |a|² + |b|² and (x,y,z) = (2 Re(a b*), 2 Im(a b*), |a|² − |b|²)/w. The normalized effect is (I + xX + yY + zZ)/2. One row is formed per unordered set of N distinct ports. Port weights are scaled by their maximum, which leaves κ and relative singular values unchanged. The calculator does not test absolute throughput or fit a density matrix.</p>
+<p><b>Rank.</b> The invariant basis uses normalized sums of Pauli strings. The symmetric model compresses the product to the Dicke basis. The dimensions including scale are C(N+3,3) and (N+1)². The singular values come from a one-sided Jacobi SVD. Only values strictly above the relative cutoff count toward numerical rank. κ = σ₁/σ<sub>D</sub> for full column rank and is reported as infinite for a deficient map at the chosen cutoff. A high κ signals noise sensitivity, not a measured error bar.</p>
+<p><b>Geometry.</b> The largest coplanar population L is found by enumerating noncollinear triples and counting normalized points within the selected perpendicular distance. All collinear points give L = M. The invariant capacity M − L assumes unknown scale, shared response and distinct clicks. It does not describe the symmetric subspace. At N = M − 3 for distinct pure points, the missing dimension is the sum of C(r−1,3) over all planes containing r points. Floating-point plane membership can change near degeneracy. Test both tolerances when using rounded measurements.</p>
+<p><b>Limits.</b> SVD runs for N ≤ 6 and K D min(K,D) ≤ 6,500,000 with K = C(M,N). Otherwise only the applicable invariant geometric conclusions are shown. The notebook provides exact independent checks for ideal frames. Equal weights are a hypothetical comparison. Export includes the inputs, settings and computed spectrum in JSON.</p>
+<p>Source: K. Wang et al., <i>Science</i> 361, 1104 (2018), <a href="https://arxiv.org/abs/1804.03494" target="_blank" rel="noopener">supplementary Eq. S22</a>. Companion to H. Hamam, <i>Geometric limits of multiphoton polarization tomography with on–off detectors</i>.</p></details>
+<footer><span>H. Hamam &nbsp; · &nbsp; Polarization tomography validator &nbsp; · &nbsp; v1.0</span><span>Reference software &nbsp; <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25426708">10.5281/zenodo.25426708</a></span></footer></main><script>
+// H. Hamam | MIT | no dependencies. Cartesian coordinates are normalized by trace.
+const hypot=Math.hypot,pi=Math.PI,seq=n=>Array.from({length:n},(_,i)=>i)
+function C(n,k){if(k<0||k>n)return 0;let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return Math.round(a)}
+function combos(m,n,visit,start=0,s=[]){if(!n){visit(s);return}for(let i=start;i<=m-n;i++)combos(m,n-1,visit,i+1,s.concat(i))}
+const cal=[[1,0,-.3227,-.707],[1.2022,.2874,.6484,0],[.1781,.1282,.7935,0],[-.2692,-.8502,.2683,0],[-.683,.0063,.8625,0],[.1971,-.5392,1.1189,0]]
+const oct=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]
+const cube=seq(8).map(i=>[1,2,4].map(b=>((i&b)?1:-1)/Math.sqrt(3)))
+function cyclic(a,b){let list=[];for(let i of [-1,1])for(let j of [-1,1]){let p=[0,a*i,b*j].map(x=>x/hypot(a,b));for(let k=0;k<3;k++){list.push([...p]);p.push(p.shift())}}return list}
+const phi=(1+Math.sqrt(5))/2,presets={cal,oct,cube,ico:cyclic(1,phi),dod:cube.concat(cyclic(phi-1,phi))}
+function parse(raw,mode,eq){
+ let lines=raw.trim().split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'))
+ if(/^(x|s0|re.?a[)]?|ar)[,;\s]/i.test(lines[0]||''))lines.shift()
+ if(lines.length<1||lines.length>20)throw Error('Enter between 1 and 20 ports.')
+ let rows=lines.map((l,i)=>{
+ let a=l.split(/\s*[,;]\s*|\s+/),bad=msg=>{throw Error('Port '+(i+1)+' — '+msg)}
+ if(a.some(x=>!x||!Number.isFinite(+x))||!(a.length===4||(mode==='xyz'&&a.length===3)))bad('check the number and format of the columns.')
+ let [x,y,z,w=1]=a.map(Number)
+ if(mode==='jones'){let [u,v,r,s]=[x,y,z,w];w=u*u+v*v+r*r+s*s;x=2*(u*r+v*s)/w;y=2*(v*r-u*s)/w;z=(u*u+v*v-r*r-s*s)/w}
+ if(mode==='stokes'){[w,x,y,z]=[x,y/x,z/x,w/x]}
+ if(!(w>0&&Number.isFinite(w)))bad('the port weight must be positive and finite.')
+ let R=hypot(x,y,z);if(!(R<=1+1e-6))bad('the normalized Stokes vector must have length ≤ 1. Check rounding or input format.')
+ if(R>1){x/=R;y/=R;z/=R}
+ return [eq?1:w,x,y,z]})
+ let max=Math.max(...rows.map(r=>r[0]));if(rows.some(r=>r[0]/max<1e-12))throw Error('Weight range exceeds 10¹². Check units or use equal weights.')
+ return rows
+}
+function geometry(rows,tol){
+ let m=rows.length,V=rows.map(a=>a.slice(1)),planes=new Map(),best=[],unstable=false
+ combos(m,3,abc=>{
+ const [a,b,c]=abc.map(i=>V[i]),[x,y,z]=b.map((v,i)=>v-a[i]),[u,v,w]=c.map((v,i)=>v-a[i]),h=[y*w-z*v,z*u-x*w,x*v-y*u],r=hypot(...h)
+ if(r<1e-14)return
+ let J=[]
+ V.forEach((p,i)=>{let d=Math.abs(h.reduce((s,q,k)=>s+q*(p[k]-a[k]),0))/r;if(d<=tol||abc.includes(i))J.push(i);if(!abc.includes(i)&&d>tol/10&&d<tol*10)unstable=true})
+ planes.set(J.join(),J);if(J.length>best.length)best=J
+ })
+ if(!best.length)best=seq(m)
+ let list=[...planes.values()],pure=V.every(p=>Math.abs(hypot(...p)-1)<1e-10)&&list.reduce((s,J)=>s+C(J.length,3),0)===C(m,3)&&V.every((p,i)=>V.slice(i+1).every(q=>hypot(...p.map((x,k)=>x-q[k]))>tol))
+ return {cap:m-best.length,best,list,pure,unstable,loss:pure?list.reduce((s,J)=>s+C(J.length-1,3),0):null}
+}
+// Multinomial expansion in the orthonormal invariant Pauli basis.
+function invariant(ports){
+ let coeff=new Map([[0,1]]),base=[0,1,8,64]
+ for(let [w,x,y,z] of ports){
+ let next=new Map();for(let [key,c] of coeff) [1,x,y,z].forEach((v,j)=>{let id=key+base[j];next.set(id,(next.get(id)||0)+c*v*w/Math.SQRT2)})
+ coeff=next}
+ return Array.from(coeff,([k,c])=>{let x=k%8,y=(k>>3)%8,z=k>>6,n=ports.length;return c/Math.sqrt(C(n,x)*C(n-x,y)*C(n-x-y,z))})
+}
+// Compression to Dicke states. Entries indexed by the Hamming weights of both bit strings.
+function symmetric(ports){
+ let re=[1],im=[0],d=1
+ for(let [w,x,y,z] of ports){
+ let D=d+1,R=Array(D*D).fill(0),I=R.slice()
+ for(let i=0;i<d;i++)for(let j=0;j<d;j++){
+ let t=i*d+j
+ for(let [a,b,u,v] of [[0,0,1+z,0],[0,1,x,-y],[1,0,x,y],[1,1,1-z,0]]){
+ let k=(i+a)*D+j+b;R[k]+=(re[t]*u-im[t]*v)*w/2;I[k]+=(re[t]*v+im[t]*u)*w/2}}
+ d=D;re=R;im=I}
+ let out=[]
+ for(let i=0;i<d;i++){out.push(re[i*d+i]/C(d-1,i));for(let j=i+1;j<d;j++){let f=Math.sqrt(2/(C(d-1,i)*C(d-1,j)));out.push(f*re[i*d+j],f*im[i*d+j])}}
+ return out
+}
+// One-sided Jacobi SVD; orthogonalize the shorter dimension without forming a Gram matrix.
+function svd(A){
+ let m=A.length,n=A[0].length,B=(m>=n?seq(n).map(i=>A.map(r=>r[i])):A).map(r=>Float64Array.from(r)),len=B[0].length
+ let dot=(a,b)=>{let v=0;for(let k=0;k<len;k++)v+=a[k]*b[k];return v}
+ for(let sweep=0;sweep<80;sweep++){
+ let changed=false
+ for(let i=0;i<B.length;i++)for(let j=0;j<i;j++){
+ let a=B[i],b=B[j],aa=dot(a,a),bb=dot(b,b),ab=dot(a,b)
+ if(Math.abs(ab)<=1e-14*Math.sqrt(aa)*Math.sqrt(bb)||Math.min(aa,bb)<1e-290)continue
+ let tau=(bb-aa)/(2*ab),t=(tau>=0?1:-1)/(Math.abs(tau)+hypot(1,tau)),c=1/hypot(1,t),s=t*c
+ for(let k=0;k<len;k++){let p=a[k],q=b[k];a[k]=c*p-s*q;b[k]=s*p+c*q}changed=true}
+ if(!changed)return B.map(a=>Math.sqrt(dot(a,a))).sort((a,b)=>b-a).concat(Array(Math.max(0,n-m)).fill(0))
+ }
+ throw Error('SVD did not converge. Check the weight range.')
+}
+function solve(rows,N,sym=false,cut=1e-10,tol=1e-9){
+ let M=rows.length;if(!Number.isInteger(N)||N<1||N>M)throw Error('Choose an integer photon number from 1 to '+M+'.')
+ let D=sym?(N+1)**2:C(N+3,3),K=C(M,N),g=geometry(rows,tol),scale=Math.max(...rows.map(r=>r[0])),P=rows.map(([w,...p])=>[w/scale,...p]),r=null,k=null,S=[],method='Geometry only'
+ if(N<=6&&K*D*Math.min(K,D)<=6500000){
+ let A=[];combos(M,N,J=>A.push((sym?symmetric:invariant)(J.map(i=>P[i]))))
+ S=svd(A);if(!S[0])throw Error('All retained effects vanish. Check your inputs.')
+ S=S.map(s=>s/S[0]);r=S.filter(s=>s>cut).length;k=r<D?Infinity:1/S[D-1];method='Jacobi SVD'
+ }else if(!sym&&N===M-3&&g.pure){r=D-g.loss;method='Plane count'}
+ else if(!sym&&N<=g.cap){r=D;method='Capacity theorem'}
+ else if(sym)throw Error('Symmetric SVD exceeds the interactive size limit. Reduce N or the number of ports.')
+ return {M,N,D,K,g,r,k,S,method}
+}
+const $=id=>document.getElementById(id),val=id=>$(id).value
+let yaw=-.72,pitch=.42,data=[],report,chosen='cal',moving=null
+const teal='#00887b',navy='#143d5c',orange='#c96a21',grey='#597285'
+function path(points,stroke,width=1,extra=''){return '<polyline fill="none" stroke="'+stroke+'" stroke-width="'+width+'" points="'+points.map(p=>p.slice(0,2).join(',')).join(' ')+'" '+extra+'/>'}
+function txt(x,y,s,color=grey,size=11,anchor='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>'}
+function circle(x,y,r,fill,edge='none'){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="1.4"/>'}
+function globe(){
+ let {sin,cos}=Math
+ function view([x,y,z]){let a=x*cos(yaw)-y*sin(yaw),b=x*sin(yaw)+y*cos(yaw);return [160+101*a,130-101*(z*cos(pitch)-b*sin(pitch)),b*cos(pitch)+z*sin(pitch)]}
+ let h='<defs><radialGradient id="sky" cx="33%" cy="23%" r="83%"><stop stop-color="#fbffff"/><stop offset=".78" stop-color="#e4f2f5"/><stop offset="1" stop-color="#cbdfe8"/></radialGradient></defs>'+circle(160,130,101,'url(#sky)','#95b6c8')
+ for(let j=0;j<6;j++){let a=pi*j/6;h+=path(seq(101).map(i=>{let t=pi*i/50;return view([cos(t)*cos(a),cos(t)*sin(a),sin(t)])}),'#b5cdd7',.72)}
+ for(let j=-2;j<=2;j++){let a=j*pi/6;h+=path(seq(101).map(i=>{let t=pi*i/50;return view([cos(a)*cos(t),cos(a)*sin(t),sin(a)])}),j?'#b5cdd7':'#7aa3b7',j?.72:1.15)}
+ for(let i=0;i<3;i++){let pos=n=>view(seq(3).map(k=>k===i?n:0));h+=path([pos(-1.13),pos(1.16)],'#62899f',1,'stroke-dasharray="4 3"');let [x,y]=pos(1.24);h+=txt(x,y+4,'XYZ'[i],grey,12)}
+ let pts=data.map((r,i)=>[...view(r.slice(1)),i]).sort((a,b)=>a[2]-b[2])
+ let marked=report.g.best.length>=4?report.g.best:[]
+ for(let [x,y,z,i] of pts)h+=path([[160,130],[x,y]],marked.includes(i)?orange:teal,1.25,z<0?'stroke-dasharray="3 3"':'')
+ let labels=[]
+ for(let [x,y,z,i] of pts){let color=marked.includes(i)?orange:z<0?navy:teal
+ let a=Math.atan2(y-130,x-160),u,v
+ for(let d=0;d<24;d++){let t=a+d*2.4;u=x+(16+Math.floor(d/8)*12)*Math.cos(t);v=y+(16+Math.floor(d/8)*12)*Math.sin(t)
+ if(u>10&&u<310&&v>7&&v<253&&labels.every(([p,q])=>hypot(p-u,q-v)>17)&&pts.every(([p,q])=>hypot(p-u,q-v)>11))break}
+ labels.push([u,v]);h+='<g><title>Port '+(i+1)+' · '+data[i].slice(1).map(n=>n.toFixed(4)).join(', ')+'</title>'+circle(x,y,6,color,'white')+circle(u,v,8.6,'white')+txt(u,v+4,i+1,color,11)+'</g>'}
+ $('globe').innerHTML=h
+}
+function spectrum({S,g,r,D,method}){
+ $('method').textContent=method
+ let h='',labels=[],values=[],min=0
+ if(S.length){
+ $('plotTitle').textContent='Singular spectrum'
+ min=Math.max(-12,Math.min(-2,Math.floor(Math.log10(S[Math.max(0,r-1)]||1)-.35)))
+ values=S.map(x=>Math.max(min,Math.log10(x||1)));labels=seq(D).map(i=>i+1)
+ for(let j=0;j>=min;j-=Math.ceil(-min/4)){let y=26+183*j/min;h+=path([[50,y],[347,y]],'#d8e4eb')+txt(42,y+4,j===0?'1':j>=-3?10**j:'1e'+j,grey,11,'end')}
+ $('sinfo').textContent='Smallest relative value '+(S[D-1]<1e-14?'< 10⁻¹⁴':S[D-1].toPrecision(4))+' · '+(D-r)+' below or at cutoff. '+(S.some(s=>s<10**min)?'Floor markers indicate clipped values.':'')
+ }else{
+ $('plotTitle').textContent='Plane populations'
+ let counts={};g.list.forEach(j=>counts[j.length]=(counts[j.length]||0)+1)
+ labels=Object.keys(counts);let nums=Object.values(counts);values=nums.map(n=>n/Math.max(...nums)-1);min=-1
+ $('sinfo').textContent='Number of planes grouped by port count. Spectrum outside the interactive SVD limit.'
+ }
+ let w=295/values.length
+ values.forEach((v,i)=>{let x=51+i*w,y=26+183*v/min,clipped=v===min
+ h+='<rect x="'+(x+.13*w)+'" width="'+(.74*w)+'" rx="'+Math.min(2,w*.12)+'" y="'+(clipped?206:y)+'" height="'+(clipped?3:209-y)+'" fill="'+(clipped?orange:i===0?navy:teal)+'"><title>'+labels[i]+': '+(S.length?S[i].toPrecision(6):g.list.filter(J=>J.length==labels[i]).length)+'</title></rect>'
+ if(!S.length)h+=txt(x+w/2,y-7,g.list.filter(J=>J.length==labels[i]).length)
+ if(!i||i===values.length-1||(i+1)%Math.ceil(values.length/6)===0&&i<values.length-2)h+=txt(x+w/2,226,labels[i])})
+ h+=txt(198,250,S.length?'Singular value index':'Ports per plane')+txt(50,13,S.length?'σᵢ / σ₁   ·   logarithmic scale':'Plane count',grey,11,'start')
+ $('chart').innerHTML=h
+}
+function stale(msg=''){report=null;$('result').hidden=true;$('result').classList.add('stale');$('error').textContent=msg;$('save').disabled=$('print').disabled=$('compare').disabled=true}
+function calculate(){
+ try{
+ let sym=val('model')==='sym',equal=val('weight')==='equal',N=+val('photons'),mode=val('mode'),cut=+val('cut'),tol=+val('tol')
+ data=parse(val('raw'),mode,equal)
+ report=solve(data,N,sym,cut,tol)
+ let {M,K,D,r,k,S,g}=report
+ Object.assign(report,{model:val('model'),mode,input:val('raw'),equal,cut,tol,normalizedRows:data})
+ let full=r===D,mismatch=!sym&&full!==(N<=g.cap),problem=g.unstable||mismatch
+ $('stats').innerHTML=[['Measurement rank',(r??'—')+' / '+D,r===null?'Rank unresolved':(D-r)+' missing dimensions'],['Condition κ',k===Infinity?'∞':k===null?'—':k.toFixed(2).length>7?k.toExponential(2):k.toFixed(2),k===null?'SVD not computed':'Unweighted 2-norm'],['Coincidences',K.toLocaleString('en-US'),M+' ports · '+N+' photon'+(N>1?'s':'')],['Invariant capacity',g.cap,'M − L = '+M+' − '+g.best.length]].map(([l,v,c])=>'<div class="stat"><span class="cap">'+l+'</span><strong>'+v+'</strong><small>'+c+'</small></div>').join('')
+ let heading=full?'Full column rank':r===null?'Incomplete by geometry':'Rank deficient',reason=full?'All '+D+' operator coordinates are identifiable in the selected model.':r===null?'The selected photon number exceeds the invariant capacity.':(D-r)+' independent operator directions are invisible at this cutoff.'
+ if(problem){heading='Check numerical tolerances';reason=mismatch?'Rank and geometry disagree. Vary the cutoff and plane tolerance before interpreting these data.':'A point is close to the plane tolerance. Check the sensitivity of the result.'}
+ $('status').innerHTML='<div class="note '+(!full||problem?'warn':'')+'"><span class="icon">'+(full&&!problem?'✓':'!')+'</span><div><b>'+heading+'</b>'+reason+'</div></div>'
+ $('ginfo').textContent=(g.best.length>3?'Orange marks a largest coplanar set. ':'Numbered points represent ports. ')+'Drag to rotate.'
+ $('why').textContent=sym?'Symmetric support':'Geometry check'
+ $('explain').textContent=sym?'The operator is restricted to the symmetric subspace of dimension '+(N+1)+'. The invariant capacity above applies to the larger model only.':(M<4?'Fewer than four ports cannot span the invariant single-photon space. ':g.best.length===3?'No four ports are coplanar at this tolerance. ':'A largest coplanar set contains ports '+g.best.map(i=>i+1).join(', ')+'. ')+(N===M-3&&g.pure?'The plane formula predicts rank '+(D-g.loss)+' of '+D+'. ':'')+(N<=g.cap?'The design tolerates '+(g.cap-N)+' arbitrary port failures at this photon number.':'The invariant model supports at most '+g.cap+' photons.')
+ $('compare').textContent=equal?'Restore input weights →':'Compare equal weights →'
+ $('result').hidden=false;$('result').classList.remove('stale');$('save').disabled=$('print').disabled=$('compare').disabled=false;$('error').textContent='';globe();spectrum(report)
+ }catch(e){stale(e.message)}
+}
+function format(){$('format').textContent={xyz:'x, y, z, [w]',jones:'Re(a), Im(a), Re(b), Im(b)',stokes:'S0, S1, S2, S3'}[val('mode')]}
+function mark(key){document.querySelectorAll('[data-key]').forEach(b=>{b.classList.toggle('active',b.dataset.key===key);b.setAttribute('aria-pressed',b.dataset.key===key)})}
+function example(key){chosen=key;mark(key);$('mode').value=key==='cal'?'jones':'xyz';format();$('raw').value=presets[key].map(r=>r.join(', ')).join('\n');$('photons').value=presets[key].length-3;for(let id of ['model','weight','cut','tol'])$(id).selectedIndex=0;yaw=-.72;pitch=.42;calculate()}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>example(b.dataset.key))
+$('reset').onclick=()=>example(chosen);$('go').onclick=()=>{calculate();if(report&&innerWidth<690)$('result').scrollIntoView({behavior:'smooth'})}
+$('raw').oninput=()=>{mark('');stale('Inputs changed. Select Calculate to refresh.')};$('photons').oninput=()=>stale('Photon number changed. Select Calculate to refresh.')
+for(let id of ['model','weight','cut','tol','photons'])$(id).onchange=calculate
+$('mode').onchange=()=>{format();mark('');stale('Replace or check the data for this format, then calculate.')}
+$('compare').onclick=()=>{$('weight').selectedIndex=1-$('weight').selectedIndex;calculate()}
+$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>64000)throw Error('Please use a file under 64 kB.');$('raw').value=await f.text();mark('');calculate()}catch(e){stale(e.message)}finally{$('file').value=''}}
+$('print').onclick=()=>window.print()
+$('save').onclick=()=>{if(!report)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,(_,v)=>v===Infinity?'Infinity':v,2)],{type:'application/json'}));a.download='tomography-'+report.M+'ports-'+report.N+'photons.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('home').onclick=()=>{yaw=-.72;pitch=.42;if(report)globe()}
+let globeEl=$('globe')
+globeEl.onpointerdown=e=>{globeEl.setPointerCapture(e.pointerId);moving=[e.clientX,e.clientY]}
+globeEl.onpointermove=e=>{if(!moving||!report)return;yaw+=(e.clientX-moving[0])*.012;pitch+=(e.clientY-moving[1])*.012;moving=[e.clientX,e.clientY];globe()}
+globeEl.onlostpointercapture=()=>moving=null
+globeEl.onkeydown=e=>{if(!e.key.startsWith('Arrow')||!report)return;e.preventDefault();yaw+=.12*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.12*((e.key==='ArrowDown')-(e.key==='ArrowUp'));globe()}
+example('cal')
+</script></html>
