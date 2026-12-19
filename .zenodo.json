@@ -1,0 +1,17 @@
+{
+  "title": "Polarization tomography: geometric capacity, rank and minimum reorientation",
+  "description": "For unresolved distinct clicks, invariant operator ranks at N = M \u2212 3 are 17, 44, 157 and 769 for the octahedron, cube, icosahedron and dodecahedron. Exact incidence enumeration and modular product evaluation independently check the ranks. Free reorientation requires 2, 3, 7 and 14 changes respectively. The search gives zero-based indices and explicit rotated directions. The printed six-port calibration gives rank 20 with condition number 56.63.",
+  "creators": [
+    {
+      "name": "Hamam, H.",
+      "orcid": "0000-0002-5320-1012"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "quantum tomography",
+    "photonics",
+    "linear algebra"
+  ]
+}
